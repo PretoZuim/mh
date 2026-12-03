@@ -37,6 +37,7 @@ const els = {
 };
 
 let selectedWeaponType: string | null = null;
+let allWeaponsOfType: any[] = [];
 
 function init(): void {
   renderWeaponTabs();
@@ -140,14 +141,24 @@ function showWeaponTypeInfo(type: string): void {
   els.weaponInfo.classList.add('is-active');
   els.weaponInfoName.textContent = WEAPON_TYPE_LABELS[type];
   
-  const weapons = getAllItems().filter(i => i.category === 'weapons' && i.subcategory === type);
-  const buildWeapons = weapons.filter(w => w.id.startsWith('x-9000'));
+  const weapons = allWeaponsOfType;
+  const hasCraftData = weapons.some(w => hasCraft(w));
   
-  if (buildWeapons.length > 0) {
-    els.weaponInfoDesc.textContent = `${buildWeapons.length} arma(s) de progressão disponíveis. Clique em uma para ver os materiais.`;
+  if (weapons.length === 0) {
+    els.weaponInfoDesc.textContent = 'Nenhuma arma cadastrada para este tipo.';
+  } else if (hasCraftData) {
+    const withCraft = weapons.filter(w => hasCraft(w)).length;
+    els.weaponInfoDesc.textContent = `${withCraft} arma(s) com dados de materiais. Clique para ver detalhes.`;
   } else {
-    els.weaponInfoDesc.textContent = 'Nenhuma arma de progressão cadastrada para este tipo.';
+    els.weaponInfoDesc.textContent = `${weapons.length} arma(s) listadas. Dados de materiais indisponíveis para este tipo.`;
   }
+}
+
+function hasCraft(weapon: any): boolean {
+  const craft = weapon.craft || {};
+  const weaponReq = craft.weapon || [];
+  const armorReq = craft.armor || [];
+  return (weaponReq.length > 0) || (armorReq.length > 0);
 }
 
 function resetWeaponInfo(): void {
@@ -162,17 +173,26 @@ function renderWeaponsOfType(type: string): void {
   if (!els.weaponTabs) return;
   
   const weapons = getAllItems().filter(i => i.category === 'weapons' && i.subcategory === type);
-  const buildWeapons = weapons.filter(w => w.id.startsWith('x-9000'));
+  allWeaponsOfType = weapons;
   
-  // Replace tabs with weapon list for this type
-  els.weaponTabs.innerHTML = buildWeapons.map(w => `
-    <button class="weapon-tab weapon-item-tab" data-weapon-id="${w.id}" role="tab" aria-selected="false">
+  // Show all weapons, but mark which have craft data
+  els.weaponTabs.innerHTML = weapons.map(w => {
+    const hasData = hasCraft(w);
+    const isBuild = w.id.startsWith('x-9000');
+    return `
+    <button class="weapon-tab weapon-item-tab ${hasData ? 'has-craft' : ''} ${isBuild ? 'is-build' : ''}" 
+            data-weapon-id="${w.id}" 
+            role="tab" 
+            aria-selected="false"
+            ${!hasData ? 'title="Sem dados de materiais disponíveis"' : ''}>
       <div class="weapon-icon">
         ${w.icon ? `<img src="${escapeHtml(w.icon)}" alt="${escapeHtml(w.name)}" loading="lazy">` : `<img src="/img/weapons/${wtToIconFile(type)}" alt="${escapeHtml(w.name)}" loading="lazy">`}
+        ${!hasData ? '<span class="no-data-badge">?</span>' : ''}
       </div>
       <span class="weapon-tab-name">${escapeHtml(w.name)}</span>
+      ${isBuild ? '<span class="build-badge">Build</span>' : ''}
     </button>
-  `).join('') + `
+  `}).join('') + `
     <button class="weapon-tab back-tab" data-back="true" role="button">
       <div class="weapon-icon">↩</div>
       <span class="weapon-tab-name">Voltar</span>
@@ -196,6 +216,7 @@ function renderWeaponsOfType(type: string): void {
     resetWeaponInfo();
     if (els.buildDetail) els.buildDetail.hidden = true;
     selectedWeaponType = null;
+    allWeaponsOfType = [];
   });
 }
 
@@ -232,7 +253,12 @@ function renderBuildMaterials(weapon: any): void {
   
   const reqs = [...weaponReq, ...armorReq];
   if (!reqs.length) { 
-    els.buildParts.innerHTML = '<p class="empty">Esta arma não tem requisitos de materiais.</p>'; 
+    els.buildParts.innerHTML = `
+      <div class="build-parts-empty">
+        <p class="empty">Esta arma não tem requisitos de materiais cadastrados.</p>
+        <p class="hint">Os dados de craft para esta arma não estão disponíveis no catálogo atual.</p>
+      </div>
+    `; 
     return; 
   }
   
