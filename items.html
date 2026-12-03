@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.kiranico.net; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()">
+  <title>Catálogo - MHW Build Planner</title>
+  <link rel="icon" href="img/items.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="items.css">
+</head>
+<body class="home page catalog-page">
+  <div id="loadingBar" class="loading-bar"><div class="loading-progress"></div></div>
+  <main class="home-wrap">
+    <a class="back" id="backLink" href="index.html">Voltar ao início</a>
+
+    <header class="home-header">
+      <span class="eyebrow">Monster Hunter: World</span>
+      <h1 id="catalogTitle">Catálogo</h1>
+      <p id="catalogBlurb" class="subtitle"></p>
+    </header>
+
+    <!-- Lista wiki -->
+    <div id="wikiView" class="wiki">
+      <input id="catalogSearch" type="search" placeholder="Buscar monstro, item, arma..." autocomplete="off">
+      <div id="catalogFilters" class="wiki-filters"></div>
+      <p id="catalogCount" class="wiki-count"></p>
+      <div id="wikiList" class="wiki-list"></div>
+      <p id="catalogEmpty" class="wiki-empty" hidden>Nenhum item encontrado.</p>
+    </div>
+
+    <!-- Detalhe do item -->
+    <div id="itemDetailView" class="item-detail" hidden>
+      <h1 id="detailName">Item</h1>
+      <p id="detailSubtitle" class="subtitle"></p>
+      <div id="detailMeta" class="item-section"></div>
+      <div id="detailRecipe" class="item-section"></div>
+      <div id="detailObtain" class="item-section"></div>
+      <div id="detailCraft" class="item-section"></div>
+      <div id="detailDrops" class="item-section"></div>
+    </div>
+  </main>
+
+  <script type="module" src="/src/items.ts"></script>
+  <script>
+    window.addEventListener("load", () => {
+      const bar = document.getElementById("loadingBar");
+      if (bar) bar.classList.add("hidden");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,616 @@
+.catalog-page .home-wrap {
+  max-width: 900px;
+}
+
+.wiki {
+  margin-top: 24px;
+}
+
+.wiki input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: #0f1317;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.wiki input::placeholder {
+  color: #5f6a79;
+}
+
+.wiki-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.wiki-filter {
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.wiki-filter.is-active {
+  color: var(--text);
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.wiki-count {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+  margin-top: -4px;
+}
+
+.wiki-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wiki-item {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  text-align: left;
+  transition: border-color 0.15s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.wiki-item:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.wiki-item-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wiki-item-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  image-rendering: auto;
+  flex: 0 0 auto;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.wiki-item-sub {
+  font-size: 0.78rem;
+  color: #aeb9c8;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.wiki-item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.wiki-item-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  color: #aeb9c8;
+}
+
+.wiki-empty {
+  margin-top: 26px;
+  padding: 26px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+.wiki-empty[hidden] {
+  display: none;
+}
+
+.catalog-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: none;
+}
+
+.catalog-modal.is-open {
+  display: block;
+}
+
+.catalog-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 8, 11, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.catalog-modal-panel {
+  position: relative;
+  width: min(700px, calc(100vw - 32px));
+  max-height: 88vh;
+  overflow: auto;
+  margin: 6vh auto 0;
+  padding: 24px;
+  background: linear-gradient(180deg, var(--panel), #13171c);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.catalog-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font: inherit;
+  font-size: 0.78rem;
+  color: var(--muted);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.catalog-modal-close:hover {
+  color: var(--text);
+  border-color: var(--gold);
+}
+
+.wiki-name {
+  margin: 0 0 6px 0;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.wiki-desc {
+  margin: 0 0 16px 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #c3ccd8;
+}
+
+.wiki-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 0;
+}
+
+.wiki-meta li {
+  list-style: none;
+  font-size: 0.8rem;
+  color: #c3ccd8;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  overflow-wrap: anywhere;
+}
+
+.wiki-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.wiki-tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.3px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  color: #aeb9c8;
+}
+
+.wiki-section {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #c3ccd8;
+  overflow-wrap: anywhere;
+}
+
+.wiki-section.hidden {
+  display: none;
+}
+
+.wiki-section strong {
+  color: var(--text);
+}
+
+body.catalog-lock {
+  overflow: hidden;
+}
+
+.item-detail {
+  margin-top: 24px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+}
+
+.item-desc {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: #c3ccd8;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.item-section {
+  margin-bottom: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--panel-2), rgba(25, 36, 52, 0.9));
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.item-section strong {
+  color: var(--gold);
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.item-section ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.item-section ul li {
+  margin-bottom: 6px;
+}
+
+.item-section .req-item {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.item-section p {
+  margin: 0;
+}
+
+.item-link {
+  color: var(--gold-soft);
+  text-decoration: none;
+}
+
+.item-link:hover {
+  color: var(--gold);
+  text-decoration: none;
+}
+  text-decoration-color: var(--gold);
+}
+
+@media (max-width: 640px) {
+  .wiki-item {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.obtain-desc {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(106, 176, 255, 0.10), rgba(16, 38, 64, 0.7));
+  border: 1px solid rgba(106, 176, 255, 0.25);
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.85;
+  max-width: 700px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.obtain-desc::before {
+  content: "Como obter";
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.chip {
+  font-size: 0.74rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: #aeb9c8;
+  white-space: nowrap;
+}
+
+.recipe-cost {
+  display: inline-block;
+  margin: 6px 0 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold-soft);
+  background: rgba(201, 162, 39, 0.12);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.req-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.req-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.req-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.req-name {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.req-action {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #8a94a6;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+.req-qty {
+  font-weight: 700;
+  color: var(--gold-soft);
+}
+
+.req-method {
+  font-size: 0.8rem;
+  color: #9aa6b8;
+}
+
+.req-chance {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #60d291;
+}
+
+.req-area {
+  font-weight: 700;
+  color: #6ab0ff;
+  background: rgba(106, 176, 255, 0.12);
+  border: 1px solid rgba(106, 176, 255, 0.35);
+  border-radius: 6px;
+  padding: 1px 8px;
+}
+
+.rank-select-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 6px;
+}
+
+.rank-select-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.rank-select {
+  padding: 5px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.rank-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(106, 176, 255, 0.18);
+}
+
+.rank-chip {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.rank-low { color: #e0a35a; border-color: rgba(224, 163, 90, 0.4); }
+.rank-high { color: #b58cff; border-color: rgba(181, 140, 255, 0.4); }
+.rank-master { color: #c77dff; border-color: rgba(199, 125, 255, 0.4); }
+.rank-geral { color: #aeb9c8; }
+
+.drop-group {
+  margin-top: 10px;
+}
+
+.drop-group .req-list {
+  margin-top: 4px;
+}
+
+.obtain-ranks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.obtain-rank-section {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+  padding: 12px;
+  border-left: 4px solid var(--line);
+  transition: background 0.2s ease;
+}
+
+.obtain-rank-section:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.obtain-rank-header {
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.obtain-rank-low .obtain-rank-header { color: #e0a35a; }
+.obtain-rank-high .obtain-rank-header { color: #b58cff; }
+.obtain-rank-master .obtain-rank-header { color: #c77dff; }
+.obtain-rank-geral .obtain-rank-header { color: #aeb9c8; }
+
+.obtain-rank-section .req-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.drop-rank-block {
+  margin-top: 12px;
+}
+
+.drop-rank-title {
+  font-weight: 700;
+  font-size: 0.82rem;
+  margin-bottom: 6px;
+}
+
+.drop-monster-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.drop-monster-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.84rem;
+}
+
+.drop-monster-name {
+  color: var(--text);
+}
+
+.drop-method {
+  color: var(--muted);
+  font-size: 0.74rem;
+  text-align: right;
+}
+
+.craft-sub {
+  margin: 10px 0 2px;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.gem-legend {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: rgba(224, 163, 90, 0.15);
+  border: 1px solid rgba(224, 163, 90, 0.3);
+  color: #e0a35a;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.kiranico.net; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()">
+  <title>MHW Build Planner</title>
+  <link rel="icon" href="img/build.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    a.brand { color: inherit; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div id="loadingBar" class="loading-bar"><div class="loading-progress"></div></div>
+  <header class="topbar">
+    <a class="brand" href="index.html" title="Voltar ao início">
+      <span class="brand-mark">MHW</span>
+      <div class="brand-text">
+        <h1>Build Planner</h1>
+        <p>Monster Hunter: World</p>
+      </div>
+    </a>
+
+    <div class="build-controls">
+      <input id="buildName" type="text" maxlength="40" placeholder="Nome da build" autocomplete="off">
+      <button id="saveBuild" type="button">Salvar</button>
+      <select id="loadBuild" aria-label="Carregar build">
+        <option value="">Carregar build...</option>
+      </select>
+      <button id="resetBuild" type="button" class="ghost">Resetar</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Equipamento</h2>
+        <span class="hint">Arma, armadura e amuleto</span>
+      </div>
+      <div id="equipment" class="equip-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Habilidades</h2>
+        <span id="totalPieces" class="hint"></span>
+      </div>
+      <div id="skills" class="skills"></div>
+      <div id="slotSummary" class="slot-summary"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Decorações</h2>
+        <span id="decoCount" class="hint"></span>
+      </div>
+      <div class="deco-add">
+        <select id="decoSelect" aria-label="Escolher decoração"></select>
+        <button id="addDeco" type="button">Adicionar</button>
+      </div>
+      <div id="decoList" class="deco-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Planejador de builds para Monster Hunter: World</span>
+    <span id="status" class="status"></span>
+  </footer>
+
+  <script type="module" src="/src/app.ts"></script>
+  <script>
+    window.addEventListener("load", () => {
+      const bar = document.getElementById("loadingBar");
+      if (bar) bar.classList.add("hidden");
+    });
+  </script>
+</body>
+</html>

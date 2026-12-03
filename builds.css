@@ -1,0 +1,465 @@
+/* Weapon tabs - Builds prontas */
+
+.weapon-section {
+  max-width: 980px;
+  margin: 34px auto 0;
+}
+
+.weapon-help {
+  margin: 0 auto 24px;
+  max-width: 560px;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.weapon-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 14px;
+}
+
+.weapon-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 10px 13px;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+  background: linear-gradient(180deg, var(--panel), #13171c);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.weapon-tab:hover,
+.weapon-tab:focus-visible,
+.weapon-tab.is-active {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+  outline: none;
+}
+
+.weapon-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+}
+
+.weapon-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px rgba(200, 214, 236, 0.08));
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.weapon-tab:hover .weapon-icon img,
+.weapon-tab:focus-visible .weapon-icon img,
+.weapon-tab.is-active .weapon-icon img {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 9px rgba(229, 201, 107, 0.6)) brightness(1.08);
+}
+
+.weapon-tab-name {
+  font-size: 0.72rem;
+  letter-spacing: 0.3px;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+.weapon-tab:hover .weapon-tab-name,
+.weapon-tab:focus-visible .weapon-tab-name,
+.weapon-tab.is-active .weapon-tab-name,
+.weapon-tab.is-selected .weapon-tab-name {
+  color: var(--text);
+}
+
+/* Selected weapon (build opened) */
+.weapon-tab.is-selected {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(201, 162, 39, 0.25);
+}
+
+.weapon-tab.is-selected .weapon-icon img {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 9px rgba(229, 201, 107, 0.6)) brightness(1.08);
+}
+
+/* Description panel (below the grid, so it never overlaps the icons) */
+.weapon-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 92px;
+  margin-top: 26px;
+  padding: 18px 22px;
+  background: linear-gradient(180deg, var(--panel), #13171c);
+  border: 1px solid var(--line);
+  border-left: 3px solid #39424e;
+  border-radius: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.weapon-info.is-active {
+  border-left-color: var(--gold);
+}
+
+.weapon-info-eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.weapon-info-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.weapon-info-desc {
+  max-width: 72ch;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #c3ccd8;
+}
+
+/* Build detail (opened on click) */
+.build-detail {
+  margin-top: 30px;
+  padding: 24px;
+  background: linear-gradient(180deg, var(--panel), #13171c);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.build-detail[hidden] {
+  display: none;
+}
+
+.build-detail-head {
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.build-detail-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.build-detail-name {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.build-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.build-part {
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.build-part-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.build-part-index {
+  font-size: 0.66rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.build-part-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.build-part-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+}
+
+.build-subtitle {
+  margin: 0 0 14px;
+  font-size: 0.78rem;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.equipment-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.equip-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.equip-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+}
+
+.equip-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}
+
+.equip-index {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.equip-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.equip-slot {
+  font-size: 0.66rem;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.equip-name {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.skill-chip {
+  font-size: 0.68rem;
+  padding: 3px 9px;
+  border-radius: 99px;
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  color: var(--gold-soft);
+  background: rgba(201, 162, 39, 0.08);
+}
+
+.skill-chip.element {
+  border-color: rgba(124, 156, 255, 0.45);
+  color: #a9c0ff;
+  background: rgba(124, 156, 255, 0.1);
+}
+
+.deco-chip {
+  font-size: 0.68rem;
+  padding: 3px 9px;
+  border-radius: 99px;
+  border: 1px solid rgba(96, 210, 145, 0.45);
+  color: #8fe2b0;
+  background: rgba(96, 210, 145, 0.1);
+}
+
+.build-stats {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-weapon {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(124, 156, 255, 0.12), rgba(124, 156, 255, 0.04));
+  border: 1px solid rgba(124, 156, 255, 0.3);
+}
+
+.stat-weapon-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-weapon-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+}
+
+.stat-weapon-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}
+
+.stat-weapon-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.stat-weapon-label {
+  font-size: 0.64rem;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stat-weapon-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.stat-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(201, 162, 39, 0.12), rgba(201, 162, 39, 0.04));
+  border: 1px solid rgba(201, 162, 39, 0.3);
+}
+
+.stat-row {
+  padding: 12px 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.stat-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stat-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.bonus-tag {
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 0.58rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  vertical-align: middle;
+  color: #a9c0ff;
+  border: 1px solid rgba(124, 156, 255, 0.4);
+  border-radius: 99px;
+  background: rgba(124, 156, 255, 0.1);
+}
+
+.stat-level {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--gold-soft);
+}
+
+.stat-desc {
+  margin: 6px 0 0;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .build-part-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .build-stats {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .weapon-tabs {
+    grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+    gap: 10px;
+  }
+
+  .weapon-icon {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+.equip-link {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.equip-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}

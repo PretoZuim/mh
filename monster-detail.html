@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.kiranico.net; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()">
+  <title>Detalhe do Monstro - MHW Build Planner</title>
+  <link rel="icon" href="img/build.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="monster-detail.css">
+</head>
+<body class="home page monster-detail-page">
+  <div id="loadingBar" class="loading-bar"><div class="loading-progress"></div></div>
+  <main class="home-wrap">
+    <a class="back" href="items.html">Voltar ao catálogo</a>
+
+    <header class="home-header">
+      <span class="eyebrow">Monster Hunter: World</span>
+      <img id="detailIcon" class="monster-detail-icon" alt="" hidden>
+      <h1 id="detailName">Monstro</h1>
+      <p id="detailSubtitle" class="subtitle"></p>
+    </header>
+
+    <div class="monster-wrap">
+      <div class="monster-left">
+        <div id="detailDrops" class="monster-section"></div>
+      </div>
+      <div class="monster-right">
+        <div id="detailCraft" class="monster-section"></div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/src/monster-detail.ts"></script>
+  <script>
+    window.addEventListener("load", () => {
+      const bar = document.getElementById("loadingBar");
+      if (bar) bar.classList.add("hidden");
+    });
+  </script>
+</body>
+</html>

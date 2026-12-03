@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.kiranico.net; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()">
+  <title>Builds prontas - MHW Build Planner</title>
+  <link rel="icon" href="img/build.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="builds.css">
+</head>
+<body class="home page">
+  <div id="loadingBar" class="loading-bar"><div class="loading-progress"></div></div>
+  <main class="home-wrap">
+    <a class="back" href="index.html">Voltar ao início</a>
+
+    <header class="home-header">
+      <span class="eyebrow">Monster Hunter: World</span>
+      <h1>Builds prontas</h1>
+      <p class="subtitle">Conheça as armas do jogo</p>
+    </header>
+
+    <section class="weapon-section">
+      <p class="weapon-help">Passe o mouse sobre a imagem de uma arma (ou toque nela) para ver uma descrição sobre ela.</p>
+      <div id="weaponTabs" class="weapon-tabs" role="group" aria-label="Armas de Monster Hunter World"></div>
+      <div id="weaponInfo" class="weapon-info" aria-live="polite">
+        <span class="weapon-info-eyebrow">Sobre a arma</span>
+        <span id="weaponInfoName" class="weapon-info-name">Escolha uma arma</span>
+        <span id="weaponInfoDesc" class="weapon-info-desc">Passe o mouse sobre a imagem de uma arma (ou toque nela) para ver a descrição.</span>
+      </div>
+
+      <section id="buildDetail" class="build-detail" hidden>
+        <div class="build-detail-head">
+          <span class="build-detail-eyebrow">Build em progressão</span>
+          <h2 id="buildDetailName" class="build-detail-name"></h2>
+        </div>
+
+        <div id="buildParts" class="build-parts"></div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="/src/builds.ts"></script>
+  <script>
+    window.addEventListener("load", () => {
+      const bar = document.getElementById("loadingBar");
+      if (bar) bar.classList.add("hidden");
+    });
+  </script>
+</body>
+</html>

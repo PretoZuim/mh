@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Conjuntos de armadura de Monster Hunter World">
+  <defs>
+    <linearGradient id="a-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a140c"/>
+      <stop offset="1" stop-color="#2c2314"/>
+    </linearGradient>
+    <radialGradient id="a-glow" cx="50%" cy="40%" r="58%">
+      <stop offset="0" stop-color="#e0a92f" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#e0a92f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="a-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4dd8c"/>
+      <stop offset="1" stop-color="#b8901f"/>
+    </linearGradient>
+    <linearGradient id="a-steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a414c"/>
+      <stop offset="1" stop-color="#20252c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="520" fill="url(#a-bg)"/>
+  <rect width="800" height="520" fill="url(#a-glow)"/>
+
+  <g opacity="0.12" fill="#f4dd8c">
+    <polygon points="640,0 720,0 560,520 480,520"/>
+    <polygon points="430,0 474,0 314,520 270,520"/>
+  </g>
+
+  <circle cx="400" cy="250" r="168" fill="none" stroke="#8a6f2c" stroke-width="2" opacity="0.5"/>
+  <circle cx="400" cy="250" r="188" fill="none" stroke="#8a6f2c" stroke-width="1" opacity="0.3"/>
+
+  <g transform="translate(400 246)">
+    <!-- Horns -->
+    <path d="M-118 -58 Q-186 -150 -92 -152 Q-126 -92 -68 -34 Z" fill="url(#a-gold)"/>
+    <path d="M118 -58 Q186 -150 92 -152 Q126 -92 68 -34 Z" fill="url(#a-gold)"/>
+
+    <!-- Helm dome -->
+    <path d="M-112 42 Q-122 -112 0 -152 Q122 -112 112 42 L82 112 Q0 152 -82 112 Z"
+          fill="url(#a-steel)" stroke="url(#a-gold)" stroke-width="4"/>
+
+    <!-- Crest -->
+    <path d="M0 -150 L14 -96 L0 -78 L-14 -96 Z" fill="url(#a-gold)"/>
+
+    <!-- Visor -->
+    <path d="M-72 -18 Q0 -50 72 -18 L62 32 Q0 62 -62 32 Z"
+          fill="#0d1014" stroke="#c9a227" stroke-width="2"/>
+    <circle cx="-28" cy="2" r="7" fill="#f4dd8c"/>
+    <circle cx="28" cy="2" r="7" fill="#f4dd8c"/>
+
+    <!-- Cheek plates -->
+    <path d="M-112 42 L-82 112" stroke="#c9a227" stroke-width="3" stroke-linecap="round"/>
+    <path d="M112 42 L82 112" stroke="#c9a227" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Shoulder plates -->
+  <path d="M120 392 Q150 344 214 352 L232 410 Q180 430 126 424 Z"
+        fill="url(#a-steel)" stroke="url(#a-gold)" stroke-width="3"/>
+  <path d="M680 392 Q650 344 586 352 L568 410 Q620 430 674 424 Z"
+        fill="url(#a-steel)" stroke="url(#a-gold)" stroke-width="3"/>
+</svg>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.kiranico.net; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()">
+  <title>MHW Build Planner</title>
+  <link rel="icon" href="img/build.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body class="home">
+  <div id="loadingBar" class="loading-bar"><div class="loading-progress"></div></div>
+  <main class="home-wrap">
+    <header class="home-header">
+      <span class="eyebrow">Monster Hunter: World</span>
+      <h1>MHW Build Planner</h1>
+      <p class="subtitle">Escolha uma opção para começar</p>
+    </header>
+
+    <nav class="cards" aria-label="Opções do site">
+      <a class="card" href="planner.html">
+        <span class="card-media">
+          <img src="img/card-build.jpg" alt="Armas e armaduras" loading="lazy">
+        </span>
+        <span class="card-body">
+          <span class="card-title">Faça a sua build</span>
+          <span class="card-desc">Monte arma, armadura e decorações e veja as habilidades em tempo real.</span>
+          <span class="card-cta">Começar</span>
+        </span>
+      </a>
+
+      <a class="card" href="builds.html">
+        <span class="card-media">
+          <img src="img/card-builds.jpg" alt="Conjuntos de armadura" loading="lazy">
+        </span>
+        <span class="card-body">
+          <span class="card-title">Builds prontas</span>
+          <span class="card-desc">Inspire-se em conjuntos prontos organizados por arma e estilo de jogo.</span>
+          <span class="card-cta">Explorar</span>
+        </span>
+      </a>
+
+      <a class="card" href="items.html">
+        <span class="card-media">
+          <img src="img/card-items.jpg" alt="Itens e materiais" loading="lazy">
+        </span>
+        <span class="card-body">
+          <span class="card-title">Itens e etc</span>
+          <span class="card-desc">Consulte materiais, decorações e tudo o que você precisa para o seu set.</span>
+          <span class="card-cta">Ver catálogo</span>
+        </span>
+      </a>
+    </nav>
+  </main>
+  <script>
+    window.addEventListener("load", () => {
+      const bar = document.getElementById("loadingBar");
+      if (bar) bar.classList.add("hidden");
+    });
+  </script>
+</body>
+</html>

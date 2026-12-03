@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Itens e materiais de Monster Hunter World">
+  <defs>
+    <linearGradient id="i-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1a16"/>
+      <stop offset="1" stop-color="#173029"/>
+    </linearGradient>
+    <radialGradient id="i-glow" cx="50%" cy="45%" r="58%">
+      <stop offset="0" stop-color="#3fae74" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#3fae74" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="i-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0d983"/>
+      <stop offset="1" stop-color="#b8901f"/>
+    </linearGradient>
+    <linearGradient id="i-glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3fae74" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#1c6e52" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="i-gem" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8ef0e0"/>
+      <stop offset="1" stop-color="#2c9a8c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="520" fill="url(#i-bg)"/>
+  <rect width="800" height="520" fill="url(#i-glow)"/>
+
+  <g opacity="0.12" fill="#7ff0c8">
+    <polygon points="140,0 216,0 76,520 -10,520"/>
+    <polygon points="470,0 514,0 354,520 310,520"/>
+  </g>
+
+  <circle cx="400" cy="256" r="180" fill="none" stroke="#2f6b58" stroke-width="2" opacity="0.55"/>
+  <circle cx="400" cy="256" r="202" fill="none" stroke="#2f6b58" stroke-width="1" opacity="0.3"/>
+
+  <!-- Potion (left) -->
+  <g transform="translate(292 286)">
+    <rect x="-40" y="-134" width="80" height="18" rx="8" fill="url(#i-gold)"/>
+    <rect x="-24" y="-120" width="48" height="44" rx="8" fill="#20323a"/>
+    <rect x="-36" y="-84" width="72" height="128" rx="20" fill="#12211d" stroke="#63c98d" stroke-width="3"/>
+    <path d="M-31 -44 L31 -44 L22 26 Q0 42 -22 26 Z" fill="url(#i-glass)"/>
+    <ellipse cx="-10" cy="-8" rx="8" ry="18" fill="#c9fbe6" opacity="0.35"/>
+  </g>
+
+  <!-- Small potion (right) -->
+  <g transform="translate(548 312)">
+    <rect x="-30" y="-104" width="60" height="14" rx="6" fill="url(#i-gold)"/>
+    <rect x="-18" y="-94" width="36" height="34" rx="7" fill="#20323a"/>
+    <rect x="-28" y="-66" width="56" height="100" rx="17" fill="#12211d" stroke="#63c98d" stroke-width="3"/>
+    <path d="M-24 -32 L24 -32 L17 22 Q0 34 -17 22 Z" fill="url(#i-glass)" opacity="0.85"/>
+  </g>
+
+  <!-- Gem (center, floating) -->
+  <g transform="translate(410 210)">
+    <polygon points="0,-84 74,-6 0,86 -74,-6" fill="url(#i-gem)" stroke="#bff7ee" stroke-width="2"/>
+    <polygon points="0,-84 74,-6 0,10 -74,-6" fill="#d8fbf3" opacity="0.35"/>
+    <polygon points="-74,-6 0,10 0,86" fill="#1c7c6f" opacity="0.35"/>
+    <line x1="0" y1="-84" x2="0" y2="86" stroke="#eafffb" stroke-width="1" opacity="0.5"/>
+    <line x1="-74" y1="-6" x2="74" y2="-6" stroke="#eafffb" stroke-width="1" opacity="0.35"/>
+  </g>
+</svg>
