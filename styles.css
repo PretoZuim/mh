@@ -491,6 +491,77 @@ button.remove:hover {
   }
 }
 
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes skillBarFill {
+  from { width: 0%; }
+  to { width: var(--skill-width); }
+}
+
+@keyframes decoPop {
+  0% { opacity: 0; transform: scale(0.9) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes weaponSelect {
+  0% { opacity: 0; transform: translateY(-8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.topbar {
+  animation: slideInRight 0.4s ease-out;
+}
+
+.layout .panel {
+  animation: fadeInUp 0.5s ease-out backwards;
+}
+
+.layout .panel:nth-child(1) { animation-delay: 0.05s; }
+.layout .panel:nth-child(2) { animation-delay: 0.15s; }
+.layout .panel:nth-child(3) { animation-delay: 0.25s; }
+
 .loading-bar {
   position: fixed;
   top: 0;
@@ -505,8 +576,9 @@ button.remove:hover {
 .loading-progress {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--gold-soft), var(--gold));
-  animation: loadingAnim 1.2s ease-out forwards;
+  background: linear-gradient(90deg, var(--gold-soft), var(--gold), var(--gold-soft));
+  background-size: 200% 100%;
+  animation: loadingAnim 1.2s ease-out forwards, shimmer 1.5s linear infinite;
 }
 
 @keyframes loadingAnim {
@@ -516,6 +588,72 @@ button.remove:hover {
 
 .loading-bar.hidden {
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transform: translateY(-100%);
+  transition: opacity 0.4s ease, transform 0.4s ease;
   pointer-events: none;
+}
+
+/* Skill bar animation */
+.skill-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #4a9eff, #cfe6ff);
+  width: 0%;
+  animation: skillBarFill 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.skill-row.over .skill-fill {
+  background: linear-gradient(90deg, #b84242, #e05c5c);
+}
+
+/* Decoration item entrance */
+.deco-item {
+  animation: decoPop 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
+}
+
+.deco-list .deco-item:nth-child(1) { animation-delay: 0.02s; }
+.deco-list .deco-item:nth-child(2) { animation-delay: 0.06s; }
+.deco-list .deco-item:nth-child(3) { animation-delay: 0.1s; }
+.deco-list .deco-item:nth-child(4) { animation-delay: 0.14s; }
+.deco-list .deco-item:nth-child(5) { animation-delay: 0.18s; }
+
+/* Equip row animation */
+.equip-row {
+  animation: fadeInUp 0.4s ease-out backwards;
+}
+
+.equip-row:nth-child(1) { animation-delay: 0.05s; }
+.equip-row:nth-child(2) { animation-delay: 0.1s; }
+.equip-row:nth-child(3) { animation-delay: 0.15s; }
+.equip-row:nth-child(4) { animation-delay: 0.2s; }
+.equip-row:nth-child(5) { animation-delay: 0.25s; }
+.equip-row:nth-child(6) { animation-delay: 0.3s; }
+
+/* Hover enhancements */
+button {
+  transition: all 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+input:focus,
+select:focus {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Scrollbar */
+.deco-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.deco-list::-webkit-scrollbar-thumb {
+  background: #2b323b;
+  border-radius: 99px;
+  transition: background 0.2s ease;
+}
+
+.deco-list::-webkit-scrollbar-thumb:hover {
+  background: #3a424c;
 }

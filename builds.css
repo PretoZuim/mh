@@ -452,14 +452,166 @@
   }
 }
 
-.equip-link {
-  color: var(--text);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.equip-link:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tabPop {
+  0% { opacity: 0; transform: translateY(12px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes weaponIconPulse {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(200, 214, 236, 0.08)); }
+  50% { filter: drop-shadow(0 0 12px rgba(229, 201, 107, 0.4)); }
+}
+
+@keyframes buildSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 2000px;
+  }
+}
+
+@keyframes partCardPop {
+  0% { opacity: 0; transform: translateX(-12px) scale(0.98); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes statPop {
+  0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.weapon-tab {
+  animation: tabPop 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
+}
+
+.weapon-tabs .weapon-tab:nth-child(1) { animation-delay: 0.02s; }
+.weapon-tabs .weapon-tab:nth-child(2) { animation-delay: 0.04s; }
+.weapon-tabs .weapon-tab:nth-child(3) { animation-delay: 0.06s; }
+.weapon-tabs .weapon-tab:nth-child(4) { animation-delay: 0.08s; }
+.weapon-tabs .weapon-tab:nth-child(5) { animation-delay: 0.1s; }
+.weapon-tabs .weapon-tab:nth-child(6) { animation-delay: 0.12s; }
+.weapon-tabs .weapon-tab:nth-child(7) { animation-delay: 0.14s; }
+.weapon-tabs .weapon-tab:nth-child(8) { animation-delay: 0.16s; }
+.weapon-tabs .weapon-tab:nth-child(9) { animation-delay: 0.18s; }
+.weapon-tabs .weapon-tab:nth-child(10) { animation-delay: 0.2s; }
+.weapon-tabs .weapon-tab:nth-child(11) { animation-delay: 0.22s; }
+.weapon-tabs .weapon-tab:nth-child(12) { animation-delay: 0.24s; }
+.weapon-tabs .weapon-tab:nth-child(13) { animation-delay: 0.26s; }
+.weapon-tabs .weapon-tab:nth-child(14) { animation-delay: 0.28s; }
+
+.weapon-tab.is-selected .weapon-icon img {
+  animation: weaponIconPulse 2s ease-in-out infinite;
+}
+
+.weapon-info {
+  animation: fadeInUp 0.35s ease-out;
+}
+
+.build-detail {
+  animation: buildSlideDown 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.build-part {
+  animation: partCardPop 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
+}
+
+.build-parts .build-part:nth-child(1) { animation-delay: 0.05s; }
+.build-parts .build-part:nth-child(2) { animation-delay: 0.1s; }
+.build-parts .build-part:nth-child(3) { animation-delay: 0.15s; }
+.build-parts .build-part:nth-child(4) { animation-delay: 0.2s; }
+
+.equip-item {
+  animation: partCardPop 0.3s ease-out backwards;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.equipment-list .equip-item:nth-child(1) { animation-delay: 0.02s; }
+.equipment-list .equip-item:nth-child(2) { animation-delay: 0.05s; }
+.equipment-list .equip-item:nth-child(3) { animation-delay: 0.08s; }
+.equipment-list .equip-item:nth-child(4) { animation-delay: 0.11s; }
+.equipment-list .equip-item:nth-child(5) { animation-delay: 0.14s; }
+.equipment-list .equip-item:nth-child(6) { animation-delay: 0.17s; }
+.equipment-list .equip-item:nth-child(7) { animation-delay: 0.2s; }
+
+.equip-item:hover {
+  transform: translateX(6px);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--gold);
+}
+
+.stat-weapon,
+.stat-tool,
+.stat-row {
+  animation: statPop 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
+}
+
+.stats-list > *:nth-child(1) { animation-delay: 0.05s; }
+.stats-list > *:nth-child(2) { animation-delay: 0.1s; }
+.stats-list > *:nth-child(3) { animation-delay: 0.15s; }
+.stats-list > *:nth-child(4) { animation-delay: 0.2s; }
+.stats-list > *:nth-child(5) { animation-delay: 0.25s; }
+.stats-list > *:nth-child(6) { animation-delay: 0.3s; }
+.stats-list > *:nth-child(7) { animation-delay: 0.35s; }
+
+.skill-chip,
+.deco-chip {
+  transition: all 0.2s ease;
+}
+
+.skill-chip:hover,
+.deco-chip:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.equip-icon img {
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.equip-item:hover .equip-icon img {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 10px rgba(74, 158, 255, 0.5));
+}
+
+.weapon-icon img {
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.4s ease;
+}
+
+.build-detail-head {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.build-detail-name {
+  background: linear-gradient(180deg, #ffffff 0%, #cfe6ff 55%, #6ab0ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

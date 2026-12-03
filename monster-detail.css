@@ -238,3 +238,133 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes partPop {
+  0% { opacity: 0; transform: translateX(-12px) scale(0.98); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes carvePop {
+  0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes rewardPop {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.monster-detail-icon {
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+.monster-section {
+  animation: fadeInUp 0.4s ease-out backwards;
+}
+
+.monster-left .monster-section:nth-child(1) { animation-delay: 0.05s; }
+.monster-left .monster-section:nth-child(2) { animation-delay: 0.1s; }
+.monster-left .monster-section:nth-child(3) { animation-delay: 0.15s; }
+.monster-left .monster-section:nth-child(4) { animation-delay: 0.2s; }
+
+.monster-right .monster-section:nth-child(1) { animation-delay: 0.1s; }
+.monster-right .monster-section:nth-child(2) { animation-delay: 0.15s; }
+.monster-right .monster-section:nth-child(3) { animation-delay: 0.2s; }
+.monster-right .monster-section:nth-child(4) { animation-delay: 0.25s; }
+
+.monster-part-item {
+  animation: partPop 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
+}
+
+.monster-parts-list .monster-part-item:nth-child(1) { animation-delay: 0.02s; }
+.monster-parts-list .monster-part-item:nth-child(2) { animation-delay: 0.05s; }
+.monster-parts-list .monster-part-item:nth-child(3) { animation-delay: 0.08s; }
+.monster-parts-list .monster-part-item:nth-child(4) { animation-delay: 0.11s; }
+.monster-parts-list .monster-part-item:nth-child(5) { animation-delay: 0.14s; }
+.monster-parts-list .monster-part-item:nth-child(6) { animation-delay: 0.17s; }
+.monster-parts-list .monster-part-item:nth-child(7) { animation-delay: 0.2s; }
+.monster-parts-list .monster-part-item:nth-child(8) { animation-delay: 0.23s; }
+
+.monster-carve-item {
+  animation: carvePop 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
+}
+
+.monster-carves-list .monster-carve-item:nth-child(1) { animation-delay: 0.02s; }
+.monster-carves-list .monster-carve-item:nth-child(2) { animation-delay: 0.06s; }
+.monster-carves-list .monster-carve-item:nth-child(3) { animation-delay: 0.1s; }
+.monster-carves-list .monster-carve-item:nth-child(4) { animation-delay: 0.14s; }
+.monster-carves-list .monster-carve-item:nth-child(5) { animation-delay: 0.18s; }
+
+.monster-part-reward {
+  animation: rewardPop 0.25s ease-out backwards;
+}
+
+.monster-part-rewards .monster-part-reward:nth-child(1) { animation-delay: 0.01s; }
+.monster-part-rewards .monster-part-reward:nth-child(2) { animation-delay: 0.03s; }
+.monster-part-rewards .monster-part-reward:nth-child(3) { animation-delay: 0.05s; }
+.monster-part-rewards .monster-part-reward:nth-child(4) { animation-delay: 0.07s; }
+.monster-part-rewards .monster-part-reward:nth-child(5) { animation-delay: 0.09s; }
+
+.monster-part-item:hover {
+  transform: translateX(6px);
+  background: rgba(255, 255, 255, 0.05);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.monster-carve-item:hover {
+  transform: translateX(6px);
+  background: rgba(255, 255, 255, 0.05);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.monster-part-reward:hover {
+  background: rgba(74, 158, 255, 0.1);
+  transform: scale(1.02);
+  transition: all 0.15s ease;
+}
+
+.monster-part-item-badge,
+.monster-part-item-badge-cut {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.item-link {
+  transition: color 0.15s ease;
+}
+
+.item-link:hover {
+  color: var(--gold);
+}
