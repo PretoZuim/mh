@@ -150,32 +150,33 @@ function renderMain(append = false): void {
 }
 
 function buildItem(item: Item): HTMLAnchorElement {
-  const row = document.createElement('a');
-  row.className = 'wiki-item';
-  row.href = item.category === 'monsters'
+  const card = document.createElement('a');
+  card.className = 'wiki-card';
+  card.href = item.category === 'monsters'
     ? `monster-detail.html?id=${encodeURIComponent(item.id)}`
     : `items.html?id=${encodeURIComponent(item.id)}`;
 
   const allTags = item.tags || [];
   const shownTags = allTags.slice(0, 3);
   let tags = shownTags
-    .map((tag: string) => `<span class="wiki-item-tag">${escapeHtml(tag)}</span>`)
+    .map((tag: string) => `<span class="wiki-card-tag">${escapeHtml(tag)}</span>`)
     .join('');
   if (allTags.length > shownTags.length) {
-    tags += `<span class="wiki-item-tag">+${allTags.length - shownTags.length}</span>`;
+    tags += `<span class="wiki-card-tag">+${allTags.length - shownTags.length}</span>`;
   }
 
-  row.innerHTML =
-    `<div>` +
-    `<div class="wiki-item-name">` +
-    (item.icon ? `<img class="wiki-item-icon" src="${escapeHtml(item.icon)}" alt="" loading="lazy">` : '') +
-    `${escapeHtml(item.name)}</div>` +
-    (item.subtitle ? `<div class="wiki-item-sub">${escapeHtml(item.subtitle)}</div>` : '') +
-    (tags ? `<div class="wiki-item-tags">${tags}</div>` : '') +
+  card.innerHTML =
+    `<div class="wiki-card-icon-wrap">` +
+    (item.icon ? `<img class="wiki-card-icon" src="${escapeHtml(item.icon)}" alt="" loading="lazy">` : '') +
     `</div>` +
-    `<div class="wiki-item-sub">${(item.meta || []).join(' • ')}</div>`;
+    `<div class="wiki-card-body">` +
+    `<div class="wiki-card-name">${escapeHtml(item.name)}</div>` +
+    (item.subtitle ? `<div class="wiki-card-sub">${escapeHtml(item.subtitle)}</div>` : '') +
+    (tags ? `<div class="wiki-card-tags">${tags}</div>` : '') +
+    `<div class="wiki-card-meta">${(item.meta || []).join(' • ')}</div>` +
+    `</div>`;
 
-  return row;
+  return card;
 }
 
 function obtainRowsHtml(rows: any[]): string {
