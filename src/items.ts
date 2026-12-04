@@ -94,7 +94,9 @@ const els = {
   detailCraft: document.getElementById('detailCraft') as HTMLElement | null,
   detailDrops: document.getElementById('detailDrops') as HTMLElement | null,
   detailRecipe: document.getElementById('detailRecipe') as HTMLElement | null,
-  detailObtain: document.getElementById('detailObtain') as HTMLElement | null
+  detailObtain: document.getElementById('detailObtain') as HTMLElement | null,
+  detailWeakness: document.getElementById('detailWeakness') as HTMLElement | null,
+  detailMonsterDrops: document.getElementById('detailMonsterDrops') as HTMLElement | null
 };
 
 function matches(item: any, query: string): boolean {
@@ -337,6 +339,79 @@ function renderItemDetail(item: any): void {
     if (armorReq.length) craftHtml += `<p class="craft-sub">Armaduras</p>${buildList(armorReq)}`;
   }
   setSection(els.detailCraft, isMaterial ? '' : craftHtml);
+
+  // Fraquezas do monstro
+  if (item.category === 'monsters' && item.weaknesses) {
+    const weak = item.weaknesses;
+    let weakHtml = '<strong>Fraquezas</strong>';
+    if (weak.elements && weak.elements.length) {
+      weakHtml += `<div class="weakness-elements">`;
+      for (const el of weak.elements) {
+        weakHtml += `<span class="weakness-chip">${escapeHtml(el)}</span>`;
+      }
+      weakHtml += `</div>`;
+    }
+    if (weak.ailments && weak.ailments.length) {
+      weakHtml += `<div class="weakness-ailments"><strong>Ailments:</strong>`;
+      for (const al of weak.ailments) {
+        weakHtml += `<span class="weakness-chip">${escapeHtml(al)}</span>`;
+      }
+      weakHtml += `</div>`;
+    }
+    setSection(document.getElementById('detailWeakness'), weakHtml);
+  } else {
+    setSection(document.getElementById('detailWeakness'), '');
+  }
+
+  // Carves e Part Breaks diretos do monstro (por rank)
+  if (item.category === 'monsters') {
+    const carvesByRank = item.carvesByRank || {};
+    const partBreaksByRank = item.partBreaksByRank || {};
+    const rankLabels = { low: 'Baixo', high: 'Alto', master: 'Mestre' };
+    const rankColors = { low: '#e0a35a', high: '#b58cff', master: '#c77dff' };
+    let monsterDropHtml = '';
+    for (const rank of ['low', 'high', 'master'] as const) {
+      const carves = carvesByRank[rank] || [];
+      const parts = partBreaksByRank[rank] || [];
+      if (!carves.length && !parts.length) continue;
+      monsterDropHtml += `<div class="monster-drop-rank" style="border-left-color:${rankColors[rank]};">`;
+      monsterDropHtml += `<div class="monster-drop-rank-title" style="color:${rankColors[rank]};">▸ Rank ${rankLabels[rank]}</div>`;
+      if (carves.length) {
+        monsterDropHtml += `<div class="monster-drop-source"><strong>Talha:</strong></div>`;
+        monsterDropHtml += `<ul class="monster-drop-list">`;
+        for (const cv of carves) {
+          for (const r of cv.rewards || []) {
+            const target = getItemByName(r.name);
+            const link = target ? itemLink(target.id, r.name) : escapeHtml(r.name);
+            monsterDropHtml += `<li class="monster-drop-item">${link} <span class="drop-chance">${r.pct}%</span></li>`;
+          }
+        }
+        monsterDropHtml += `</ul>`;
+      }
+      if (parts.length) {
+        monsterDropHtml += `<div class="monster-drop-source"><strong>Partes quebráveis:</strong></div>`;
+        monsterDropHtml += `<ul class="monster-drop-list">`;
+        for (const pb of parts) {
+          monsterDropHtml += `<li class="monster-drop-part"><strong>${escapeHtml(pb.part)}</strong> (${escapeHtml(pb.action)})<ul>`;
+          for (const r of pb.rewards || []) {
+            const target = getItemByName(r.name);
+            const link = target ? itemLink(target.id, r.name) : escapeHtml(r.name);
+            monsterDropHtml += `<li class="monster-drop-item">${link} <span class="drop-chance">${r.pct}%</span></li>`;
+          }
+          monsterDropHtml += `</ul></li>`;
+        }
+        monsterDropHtml += `</ul>`;
+      }
+      monsterDropHtml += `</div>`;
+    }
+    if (monsterDropHtml) {
+      const el = document.getElementById('detailMonsterDrops');
+      if (el) {
+        el.innerHTML = `<strong>Drops do monstro</strong>${monsterDropHtml}`;
+        el.hidden = false;
+      }
+    }
+  }
 }
 
 // Back link
